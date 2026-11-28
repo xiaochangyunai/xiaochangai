@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>小畅 AI · 一个入口，连接所有大模型</title>
-<meta name="description" content="小畅 AI 是一站式智能助手与模型网关：一个 OpenAI 兼容端点接住所有主流大模型，写作、编程、建站一句话搞定。官网 https://xcai.pages.dev" />
+<meta name="description" content="小畅AI 是一站式智能助手与模型网关：网页和 Telegram 机器人可直接聊天，也提供 OpenAI 兼容的 API 接口与密钥（base_url https://xcai.pages.dev/v1，sk-xcm-…）做中转。官网 https://xcai.pages.dev" />
 <meta name="theme-color" content="#05060c" />
 <link rel="canonical" href="https://xcai.pages.dev" />
 <link rel="icon" href="avatar.png" />
@@ -206,6 +206,23 @@
   .contact-card .arrow{position:absolute;top:22px;right:22px;color:#9fc6ff;font-size:15px;transition:transform .25s}
   .contact-card:hover .arrow{transform:translate(3px,-3px)}
 
+  /* API 中转 */
+  .api-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;margin-top:48px;align-items:start}
+  .api-card{padding:26px;border-radius:var(--radius);border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.014))}
+  .api-card h3{margin:0 0 14px;font-size:17px;font-weight:750}
+  .kv{display:grid;grid-template-columns:92px 1fr;gap:9px 12px;margin:0;font-size:14px}
+  .kv dt{color:#8f86ff;font-weight:700}
+  .kv dd{margin:0;color:#dfe3fb;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  .code{background:#080a12;border:1px solid var(--line);border-radius:16px;padding:18px 20px;overflow:auto;margin:0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.7px;line-height:1.75;color:#cfd6ff}
+  .code .c{color:#6b7397}
+  .code .k{color:#c4b5fd}
+  .code .s{color:#86efac}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12.6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#c9cfeb}
+  .api-note{margin:14px 0 0;color:var(--muted);font-size:13.6px}
+
   .cta-band{margin-top:92px;padding:60px 40px;border-radius:28px;text-align:center;position:relative;overflow:hidden;
     background:linear-gradient(135deg,rgba(124,92,255,.24),rgba(53,214,230,.12) 58%,rgba(255,122,198,.16));
     border:1px solid rgba(255,255,255,.16)}
@@ -230,6 +247,7 @@
     .cards{grid-template-columns:repeat(2,1fr)}
     .stats{grid-template-columns:repeat(2,1fr)}
     .contact{grid-template-columns:1fr}
+    .api-wrap{grid-template-columns:1fr}
     .nav-links{display:none}
     .nav-actions .btn-tg{display:none}
     .menu-btn{display:inline-flex}
@@ -273,6 +291,7 @@
         <a href="#features">核心能力</a>
         <a href="#scenes">使用场景</a>
         <a href="#models">支持模型</a>
+        <a href="#api">API 接口</a>
         <a href="#contact">加入我们</a>
       </nav>
       <div class="nav-actions">
@@ -287,6 +306,7 @@
       <a href="#features">核心能力</a>
       <a href="#scenes">使用场景</a>
       <a href="#models">支持模型</a>
+      <a href="#api">API 接口</a>
       <a href="#contact">加入我们</a>
       <a href="https://xcai.pages.dev" target="_blank" rel="noopener">官网 xcai.pages.dev ↗</a>
       <a href="https://t.me/XCMQRW" target="_blank" rel="noopener">TG 频道 @XCMQRW ↗</a>
@@ -301,7 +321,7 @@
     <div>
       <div class="badge"><i></i>全新上线 · <em>多模型聚合引擎</em></div>
       <h1>小畅 AI<br><span class="grad">一个入口，<br>连接所有大模型</span></h1>
-      <p class="lead">写作、编程、数据分析、创意灵感——不用在十几个平台之间来回切换。小畅把最强的模型聚在一起，用最自然的方式回答你的每一个问题。</p>
+      <p class="lead">写作、编程、数据分析、创意灵感——不用在十几个平台之间来回切换。小畅既能直接陪你在网页和 Telegram 里聊天，也提供官方接口与 API 密钥做中转，把全部模型接进你自己的产品。</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://xcai.pages.dev" target="_blank" rel="noopener">立即使用 xcai.pages.dev ↗</a>
         <a class="btn btn-tg" href="https://t.me/XCMQRW_bot" target="_blank" rel="noopener">在 TG 里直接聊天</a>
@@ -377,8 +397,8 @@
       </article>
       <article class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg></div>
-        <h3>开发者友好</h3>
-        <p>兼容 OpenAI 协议，改一个 base_url 就能接入，几行代码把智能装进你的产品。</p>
+        <h3>密钥中转</h3>
+        <p>官方发放 sk-xcm-… 密钥，OpenAI 兼容接口 https://xcai.pages.dev/v1，改 base_url 即可接入任何客户端或你自己的产品。</p>
       </article>
     </div>
   </section>
@@ -407,6 +427,50 @@
       <div class="track">
         <span class="pill">GPT-4o</span><span class="pill">GPT-4.1</span><span class="pill">Claude 3.7 Sonnet</span><span class="pill">Gemini 2.0</span><span class="pill">DeepSeek-V3</span><span class="pill">通义千问 Qwen</span><span class="pill">豆包 Doubao</span><span class="pill">Kimi</span><span class="pill">GLM-4</span><span class="pill">Llama 3.3</span>
         <span class="pill">GPT-4o</span><span class="pill">GPT-4.1</span><span class="pill">Claude 3.7 Sonnet</span><span class="pill">Gemini 2.0</span><span class="pill">DeepSeek-V3</span><span class="pill">通义千问 Qwen</span><span class="pill">豆包 Doubao</span><span class="pill">Kimi</span><span class="pill">GLM-4</span><span class="pill">Llama 3.3</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="api">
+    <div class="head-center reveal">
+      <div class="eyebrow">API RELAY</div>
+      <h2>不止能用，还能接入<br>官方接口与密钥中转</h2>
+      <p class="sub">除了网页和 Telegram 机器人，小畅AI 还提供 OpenAI 兼容的接口与密钥，改一个 base_url 就能把全部模型接到你自己的客户端或产品里。</p>
+    </div>
+    <div class="api-wrap">
+      <div class="api-card reveal">
+        <h3>接入参数</h3>
+        <dl class="kv">
+          <dt>接口地址</dt><dd>https://xcai.pages.dev/v1</dd>
+          <dt>API 密钥</dt><dd>sk-xcm-…（管理员开通）</dd>
+          <dt>模型名</dt><dd>小畅AI（自动选路）</dd>
+          <dt>协议</dt><dd>OpenAI 兼容 · SSE 流式</dd>
+          <dt>计费</dt><dd>按 token 计积分，回执含 xcm.cost / xcm.balance</dd>
+        </dl>
+        <div class="tags">
+          <span class="tag">NextChat</span><span class="tag">Cherry Studio</span><span class="tag">ChatBox</span>
+          <span class="tag">Cursor</span><span class="tag">OpenAI SDK</span><span class="tag">curl / Node / Go</span>
+        </div>
+        <p class="api-note">模型名填「小畅AI」即由网关按任务类型、上下文长度、是否带图自动选路，失败即时换通道；想固定某一家就填具体 ID，例如 xcm-deepseek-v4-pro、xcm-gpt-4、xcm-gemini-3.1-pro。</p>
+      </div>
+      <div class="api-card reveal">
+        <h3>三行接入</h3>
+<pre class="code"><span class="c"># 1. 装 SDK</span>
+pip install openai
+
+<span class="c"># 2. 只改 base_url 和密钥</span>
+<span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(
+    base_url=<span class="s">"https://xcai.pages.dev/v1"</span>,
+    api_key=<span class="s">"sk-xcm-你的密钥"</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="s">"小畅AI"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"你好"</span>}],
+)
+<span class="c"># resp.model 为本次真实模型名，仅供核对</span>
+print(resp.model, resp.choices[0].message.content)</pre>
       </div>
     </div>
   </section>
