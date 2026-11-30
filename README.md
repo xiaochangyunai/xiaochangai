@@ -32,8 +32,8 @@
 | TG 官方频道 | https://t.me/XCMQRW |
 | TG 官方机器人 | https://t.me/XCMQRW_bot |
 | 作者 TG | https://t.me/xclj666 |
-| 官方入口页（根站点） | https://xiaochangyin.github.io/ |
-| 本仓库站点（源码预览） | https://xiaochangyin.github.io/xiaochangai/ |
+| 官方入口页（根站点） | https://xiaochangyunai.github.io/ |
+| 本仓库站点（源码预览） | https://xiaochangyunai.github.io/xiaochangai/ |
 
 ## 两种用法
 
