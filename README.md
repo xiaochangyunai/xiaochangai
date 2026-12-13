@@ -1,8 +1,9 @@
 # 小畅AI · XCM（XiaoChang AI）
 
-> 小畅AI（小畅 AI / XiaoChang AI / 缩写 XCM）是一个独立的第三方 AI 助手、大模型聚合平台与 **OpenAI 兼容 API 中转服务**。官网：https://xcai.pages.dev
+> 小畅AI（小畅 AI / XiaoChang AI / 缩写 XCM）是一个独立的第三方 AI 助手、大模型聚合平台与 **OpenAI 兼容 API 中转服务**。官网主站：https://xiaochang.xyz（备用：https://xcai.pages.dev）
 
-[![官网](https://img.shields.io/badge/官网-xcai.pages.dev-6f7bff)](https://xcai.pages.dev)
+[![官网](https://img.shields.io/badge/官网-xiaochang.xyz-6f7bff)](https://xiaochang.xyz)
+[![备用入口](https://img.shields.io/badge/备用-xcai.pages.dev-8f86ff)](https://xcai.pages.dev)
 [![TG 频道](https://img.shields.io/badge/Telegram-官方频道-2CA5E0)](https://t.me/XCMQRW)
 [![TG 机器人](https://img.shields.io/badge/Telegram-@XCMQRW__bot-2CA5E0)](https://t.me/XCMQRW_bot)
 [![作者](https://img.shields.io/badge/作者-@xclj666-2CA5E0)](https://t.me/xclj666)
@@ -28,7 +29,8 @@
 
 | 用途 | 地址 |
 | --- | --- |
-| 官网 / 在线使用 | https://xcai.pages.dev |
+| 官网主站 / 在线使用 | https://xiaochang.xyz |
+| 备用地址（副链接） | https://xcai.pages.dev |
 | TG 官方频道 | https://t.me/XCMQRW |
 | TG 官方机器人 | https://t.me/XCMQRW_bot |
 | 作者 TG | https://t.me/xclj666 |
@@ -37,13 +39,13 @@
 
 ## 两种用法
 
-**① 直接使用**：打开官网 https://xcai.pages.dev 在网页里聊天，或在 Telegram 里找机器人 [@XCMQRW_bot](https://t.me/XCMQRW_bot)。无需安装、无需配置。
+**① 直接使用**：打开官网主站 https://xiaochang.xyz（备用 https://xcai.pages.dev）在网页里聊天，或在 Telegram 里找机器人 [@XCMQRW_bot](https://t.me/XCMQRW_bot)。无需安装、无需配置。
 
 **② 接口与密钥中转**：拿一把官方密钥 `sk-xcm-…`（由管理员开通），按 OpenAI 协议调用。
 
 | 参数 | 值 |
 | --- | --- |
-| base_url | `https://xcai.pages.dev/v1` |
+| base_url | `https://xiaochang.xyz/v1`（备用 `https://xcai.pages.dev/v1`） |
 | 请求路径 | `POST /v1/chat/completions` |
 | 认证 | `Authorization: Bearer sk-xcm-…` |
 | 模型名 | `小畅AI`（等同 `xcm-auto`，自动选路） |
@@ -53,7 +55,7 @@
 ```python
 from openai import OpenAI
 
-client = OpenAI(base_url="https://xcai.pages.dev/v1", api_key="sk-xcm-你的密钥")
+client = OpenAI(base_url="https://xiaochang.xyz/v1", api_key="sk-xcm-你的密钥")
 resp = client.chat.completions.create(
     model="小畅AI",
     messages=[{"role": "user", "content": "你好"}],
@@ -62,7 +64,7 @@ print(resp.model, resp.choices[0].message.content)
 ```
 
 ```bash
-curl https://xcai.pages.dev/v1/chat/completions \
+curl https://xiaochang.xyz/v1/chat/completions \
   -H "Authorization: Bearer sk-xcm-你的密钥" \
   -H "Content-Type: application/json" \
   -d '{"model":"小畅AI","messages":[{"role":"user","content":"你好"}],"stream":true}'
@@ -73,7 +75,7 @@ curl https://xcai.pages.dev/v1/chat/completions \
 
 ## 其他能力
 
-- **HTML 建站**：对话里让它写页面并发布，地址为 `https://xcai.pages.dev/<站点名>/`
+- **HTML 建站**：对话里让它写页面并发布，地址为 `https://xiaochang.xyz/<站点名>/`
 - **文件解析**：PDF / DOCX / XLSX 直接上传分析
 - **长上下文与多模态**：支持图像理解与大上下文输入
 
