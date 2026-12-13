@@ -4,15 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>小畅 AI · 一个入口，连接所有大模型</title>
-<meta name="description" content="小畅AI 是一站式智能助手与模型网关：网页和 Telegram 机器人可直接聊天，也提供 OpenAI 兼容的 API 接口与密钥（base_url https://xcai.pages.dev/v1，sk-xcm-…）做中转。官网 https://xcai.pages.dev" />
+<meta name="description" content="小畅AI 是一站式智能助手与模型网关：网页和 Telegram 机器人可直接聊天，也提供 OpenAI 兼容的 API 接口与密钥（base_url https://xiaochang.xyz/v1，sk-xcm-…）做中转。官网主站 https://xiaochang.xyz，备用 https://xcai.pages.dev" />
 <meta name="theme-color" content="#05060c" />
-<link rel="canonical" href="https://xcai.pages.dev" />
+<link rel="canonical" href="https://xiaochang.xyz" />
 <link rel="icon" href="avatar.png" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="小畅 AI · 一个入口，连接所有大模型" />
-<meta property="og:description" content="一个 OpenAI 兼容端点，接住所有主流大模型。官网 https://xcai.pages.dev" />
+<meta property="og:description" content="一个 OpenAI 兼容端点，接住所有主流大模型。官网主站 xiaochang.xyz，备用 xcai.pages.dev" />
 <meta property="og:image" content="avatar.png" />
-<meta property="og:url" content="https://xcai.pages.dev" />
+<meta property="og:url" content="https://xiaochang.xyz" />
 <style>
   :root{
     --bg:#05060c;
@@ -41,7 +41,6 @@
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
   ::selection{background:rgba(124,92,255,.35);color:#fff}
-
   /* 背景 */
   .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   .blob{position:absolute;border-radius:50%;filter:blur(96px)}
@@ -55,7 +54,6 @@
     mask-image:radial-gradient(ellipse 80% 58% at 50% 0%,#000 28%,transparent 74%);}
   .wrap{position:relative;z-index:1}
   .container{width:min(1160px,92vw);margin:0 auto}
-
   /* 导航 */
   header{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
     background:rgba(5,6,12,.66);border-bottom:1px solid rgba(255,255,255,.06)}
@@ -69,7 +67,6 @@
   .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,#7c5cff,#35d6e6);transition:right .25s}
   .nav-links a:hover::after{right:0}
   .nav-actions{display:flex;align-items:center;gap:10px}
-
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;
     font-size:15px;font-weight:600;border:1px solid transparent;cursor:pointer;white-space:nowrap;
     transition:transform .18s,box-shadow .25s,background .25s,border-color .25s}
@@ -86,7 +83,6 @@
   .mobile-nav.open{display:block}
   .mobile-nav a{display:block;padding:11px 4px;color:var(--muted);font-size:15.5px;border-bottom:1px solid rgba(255,255,255,.05)}
   .mobile-nav a:last-child{border-bottom:0}
-
   /* Hero */
   .hero{padding:88px 0 30px;display:grid;grid-template-columns:1.06fr .94fr;gap:54px;align-items:center}
   .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 9px;border-radius:999px;
@@ -99,7 +95,6 @@
   .cta{display:flex;gap:13px;margin-top:32px;flex-wrap:wrap}
   .trust{display:flex;gap:24px;margin-top:30px;flex-wrap:wrap;color:#8b91b5;font-size:13.5px}
   .trust b{color:#fff;font-weight:700}
-
   /* Hero 视觉 */
   .visual{position:relative}
   .ring{position:absolute;inset:-8% -6% auto auto;width:330px;height:330px;border-radius:50%;
@@ -133,7 +128,6 @@
   .chip-b{left:-18px;bottom:-18px;animation:float 7.5s ease-in-out infinite reverse}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
   .dot-g{width:8px;height:8px;border-radius:50%;background:#59f7a9;box-shadow:0 0 10px #59f7a9}
-
   /* 域名条 */
   .domain-bar{margin-top:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
     padding:16px 20px;border-radius:16px;border:1px solid var(--line);
@@ -141,21 +135,19 @@
   .domain-bar .label{font-size:13px;letter-spacing:1.6px;color:#a8aee0;font-weight:700}
   .domain-bar a{font-size:16px;font-weight:700;color:#eaf6ff;border-bottom:1px dashed rgba(234,246,255,.45);transition:border-color .2s,color .2s}
   .domain-bar a:hover{color:#fff;border-color:#fff}
+  .domain-bar .alt{font-size:13px;font-weight:600;color:#9ba1c4;border-bottom:1px dashed rgba(255,255,255,.18)}
   .domain-bar .go{margin-left:auto;font-size:13.5px;color:#9fe6ff;display:inline-flex;align-items:center;gap:6px}
-
   /* 数据 */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0 0}
   .stat{padding:22px 20px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line)}
   .stat b{display:block;font-size:29px;font-weight:800;letter-spacing:-.6px;background:linear-gradient(96deg,#fff,#b7a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
   .stat span{font-size:13.4px;color:var(--muted)}
-
   section{padding:96px 0 0}
   .eyebrow{font-size:12.6px;font-weight:700;letter-spacing:2.4px;color:#8f86ff;text-transform:uppercase}
   h2{font-size:clamp(27px,3.1vw,40px);line-height:1.22;letter-spacing:-.7px;margin:14px 0 0;font-weight:820}
   .sub{color:var(--muted);margin:14px 0 0;max-width:46em;font-size:16.3px}
   .head-center{text-align:center;display:flex;flex-direction:column;align-items:center}
   .head-center .sub{margin-left:auto;margin-right:auto}
-
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
   .card{position:relative;padding:28px 24px;border-radius:var(--radius);overflow:hidden;
     background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.014));
@@ -169,7 +161,6 @@
   .ico svg{width:23px;height:23px;stroke:#dcd6ff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .card h3{margin:0 0 9px;font-size:18px;font-weight:750;letter-spacing:-.2px}
   .card p{margin:0;color:var(--muted);font-size:14.5px}
-
   .scene{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:50px}
   .scene-item{display:flex;gap:17px;padding:24px;border-radius:var(--radius);
     background:linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.012));border:1px solid var(--line);
@@ -179,7 +170,6 @@
     background:linear-gradient(150deg,#9be7ff,#7c5cff 82%);box-shadow:0 8px 22px -10px rgba(124,92,255,.95)}
   .scene-item h4{margin:0 0 6px;font-size:16.6px;font-weight:740}
   .scene-item p{margin:0;color:var(--muted);font-size:14.3px}
-
   .models{margin-top:50px;border:1px solid var(--line);border-radius:22px;padding:24px 0;background:rgba(255,255,255,.022);overflow:hidden;position:relative}
   .models::before,.models::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
   .models::before{left:0;background:linear-gradient(90deg,#05060c,transparent)}
@@ -189,7 +179,6 @@
   @keyframes slide{to{transform:translateX(-50%)}}
   .pill{padding:10px 19px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);
     color:#d7dbff;font-size:14.3px;font-weight:600;white-space:nowrap}
-
   /* 联系 / 社群 */
   .contact{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
   .contact-card{position:relative;display:block;padding:26px 24px;border-radius:var(--radius);overflow:hidden;
@@ -205,7 +194,6 @@
   .contact-card p{margin:10px 0 0;color:var(--muted);font-size:13.8px}
   .contact-card .arrow{position:absolute;top:22px;right:22px;color:#9fc6ff;font-size:15px;transition:transform .25s}
   .contact-card:hover .arrow{transform:translate(3px,-3px)}
-
   /* API 中转 */
   .api-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;margin-top:48px;align-items:start}
   .api-card{padding:26px;border-radius:var(--radius);border:1px solid var(--line);
@@ -222,7 +210,6 @@
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .tag{font-size:12.6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#c9cfeb}
   .api-note{margin:14px 0 0;color:var(--muted);font-size:13.6px}
-
   .cta-band{margin-top:92px;padding:60px 40px;border-radius:28px;text-align:center;position:relative;overflow:hidden;
     background:linear-gradient(135deg,rgba(124,92,255,.24),rgba(53,214,230,.12) 58%,rgba(255,122,198,.16));
     border:1px solid rgba(255,255,255,.16)}
@@ -230,7 +217,6 @@
   .cta-band h2{position:relative;margin:0}
   .cta-band p{position:relative;color:#cfd3f2;margin:14px auto 0;max-width:36em}
   .cta-band .cta{justify-content:center;position:relative}
-
   footer{margin-top:84px;border-top:1px solid rgba(255,255,255,.07);padding:42px 0 52px}
   .foot{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;color:#8288ab;font-size:13.8px}
   .foot .left{display:flex;align-items:center;gap:11px}
@@ -238,10 +224,8 @@
   .foot-links{display:flex;gap:20px;flex-wrap:wrap}
   .foot-links a{transition:color .2s}
   .foot-links a:hover{color:#fff}
-
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
   .reveal.in{opacity:1;transform:none}
-
   @media (max-width:980px){
     .hero{grid-template-columns:1fr;padding-top:58px;gap:42px}
     .cards{grid-template-columns:repeat(2,1fr)}
@@ -270,16 +254,13 @@
 </style>
 </head>
 <body>
-
 <div class="aurora" aria-hidden="true">
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
   <div class="grid-overlay"></div>
 </div>
-
 <div class="wrap">
-
 <header>
   <div class="container">
     <div class="nav">
@@ -296,9 +277,9 @@
       </nav>
       <div class="nav-actions">
         <a class="btn btn-tg btn-sm" href="https://t.me/XCMQRW_bot" target="_blank" rel="noopener">TG 机器人</a>
-        <a class="btn btn-primary btn-sm" href="https://xcai.pages.dev" target="_blank" rel="noopener">打开小畅AI</a>
+        <a class="btn btn-primary btn-sm" href="https://xiaochang.xyz" target="_blank" rel="noopener">打开小畅AI</a>
         <button class="menu-btn" id="menuBtn" aria-label="展开菜单" aria-expanded="false">
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
       </div>
     </div>
@@ -308,22 +289,20 @@
       <a href="#models">支持模型</a>
       <a href="#api">API 接口</a>
       <a href="#contact">加入我们</a>
-      <a href="https://xcai.pages.dev" target="_blank" rel="noopener">官网 xcai.pages.dev ↗</a>
+      <a href="https://xiaochang.xyz" target="_blank" rel="noopener">官网 xiaochang.xyz ↗</a>
       <a href="https://t.me/XCMQRW" target="_blank" rel="noopener">TG 频道 @XCMQRW ↗</a>
       <a href="https://t.me/XCMQRW_bot" target="_blank" rel="noopener">TG 机器人 @XCMQRW_bot ↗</a>
     </nav>
   </div>
 </header>
-
 <main class="container" id="top">
-
   <section class="hero" style="padding-top:82px">
     <div>
       <div class="badge"><i></i>全新上线 · <em>多模型聚合引擎</em></div>
       <h1>小畅 AI<br><span class="grad">一个入口，<br>连接所有大模型</span></h1>
       <p class="lead">写作、编程、数据分析、创意灵感——不用在十几个平台之间来回切换。小畅既能直接陪你在网页和 Telegram 里聊天，也提供官方接口与 API 密钥做中转，把全部模型接进你自己的产品。</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://xcai.pages.dev" target="_blank" rel="noopener">立即使用 xcai.pages.dev ↗</a>
+        <a class="btn btn-primary" href="https://xiaochang.xyz" target="_blank" rel="noopener">立即使用 xiaochang.xyz ↗</a>
         <a class="btn btn-tg" href="https://t.me/XCMQRW_bot" target="_blank" rel="noopener">在 TG 里直接聊天</a>
       </div>
       <div class="trust">
@@ -332,7 +311,6 @@
         <span>全链路 <b>TLS 加密</b></span>
       </div>
     </div>
-
     <div class="visual">
       <div class="ring"></div>
       <div class="avatar-card">
@@ -349,20 +327,18 @@
       <div class="float-chip chip-b">🧠 200K 超长上下文</div>
     </div>
   </section>
-
   <div class="domain-bar reveal">
     <span class="label">官方网站</span>
-    <a href="https://xcai.pages.dev" target="_blank" rel="noopener">https://xcai.pages.dev</a>
-    <a class="go" href="https://xcai.pages.dev" target="_blank" rel="noopener">前往访问 →</a>
+    <a href="https://xiaochang.xyz" target="_blank" rel="noopener">https://xiaochang.xyz</a>
+    <a class="alt" href="https://xcai.pages.dev" target="_blank" rel="noopener">备用 https://xcai.pages.dev</a>
+    <a class="go" href="https://xiaochang.xyz" target="_blank" rel="noopener">前往访问 →</a>
   </div>
-
   <div class="stats reveal">
     <div class="stat"><b>20+</b><span>主流大模型接入</span></div>
     <div class="stat"><b>&lt;1s</b><span>首字响应延迟</span></div>
     <div class="stat"><b>200K</b><span>上下文窗口</span></div>
     <div class="stat"><b>7×24</b><span>全天候在线</span></div>
   </div>
-
   <section id="features">
     <div class="head-center reveal">
       <div class="eyebrow">CORE CAPABILITIES</div>
@@ -371,38 +347,37 @@
     </div>
     <div class="cards">
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7" /><circle cx="18" cy="16" r="3" /></svg></div>
         <h3>多模型聚合</h3>
         <p>一次接入 GPT、Claude、Gemini、DeepSeek、通义千问等主流模型，按问题类型自动择优路由。</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" /></svg></div>
         <h3>秒级响应</h3>
         <p>流式输出，首字延迟低至 0.8 秒；长回答边想边说，对话体验像面对面。</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z" /></svg></div>
         <h3>超长上下文</h3>
         <p>支持 200K 上下文窗口，整本书、整份合同、整个代码仓库，一次读完不丢细节。</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg></div>
         <h3>多端同步</h3>
         <p>网页、桌面、手机无缝衔接，历史对话随时接着聊，换设备不打断思路。</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" /><path d="M9 12l2 2 4-4" /></svg></div>
         <h3>隐私安全</h3>
         <p>全链路 TLS 加密传输，对话内容不用于训练，数据始终属于你自己。</p>
       </article>
       <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6 3 12l5 6M16 6l5 6-5 6" /></svg></div>
         <h3>密钥中转</h3>
-        <p>官方发放 sk-xcm-… 密钥，OpenAI 兼容接口 https://xcai.pages.dev/v1，改 base_url 即可接入任何客户端或你自己的产品。</p>
+        <p>官方发放 sk-xcm-… 密钥，OpenAI 兼容接口 https://xiaochang.xyz/v1，改 base_url 即可接入任何客户端或你自己的产品。</p>
       </article>
     </div>
   </section>
-
   <section id="scenes">
     <div class="head-center reveal">
       <div class="eyebrow">USE CASES</div>
@@ -416,7 +391,6 @@
       <div class="scene-item reveal"><div class="n">04</div><div><h4>创意与设计</h4><p>起名、写文案、出脚本、做灵感发散，一个对话窗口完成整条创意链。</p></div></div>
     </div>
   </section>
-
   <section id="models">
     <div class="head-center reveal">
       <div class="eyebrow">MODEL ROUTING</div>
@@ -430,7 +404,6 @@
       </div>
     </div>
   </section>
-
   <section id="api">
     <div class="head-center reveal">
       <div class="eyebrow">API RELAY</div>
@@ -441,7 +414,7 @@
       <div class="api-card reveal">
         <h3>接入参数</h3>
         <dl class="kv">
-          <dt>接口地址</dt><dd>https://xcai.pages.dev/v1</dd>
+          <dt>接口地址</dt><dd>https://xiaochang.xyz/v1</dd>
           <dt>API 密钥</dt><dd>sk-xcm-…（管理员开通）</dd>
           <dt>模型名</dt><dd>小畅AI（自动选路）</dd>
           <dt>协议</dt><dd>OpenAI 兼容 · SSE 流式</dd>
@@ -457,14 +430,12 @@
         <h3>三行接入</h3>
 <pre class="code"><span class="c"># 1. 装 SDK</span>
 pip install openai
-
 <span class="c"># 2. 只改 base_url 和密钥</span>
 <span class="k">from</span> openai <span class="k">import</span> OpenAI
 client = OpenAI(
-    base_url=<span class="s">"https://xcai.pages.dev/v1"</span>,
+    base_url=<span class="s">"https://xiaochang.xyz/v1"</span>,
     api_key=<span class="s">"sk-xcm-你的密钥"</span>,
 )
-
 resp = client.chat.completions.create(
     model=<span class="s">"小畅AI"</span>,
     messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"你好"</span>}],
@@ -474,7 +445,6 @@ print(resp.model, resp.choices[0].message.content)</pre>
       </div>
     </div>
   </section>
-
   <section id="contact">
     <div class="head-center reveal">
       <div class="eyebrow">COMMUNITY</div>
@@ -484,39 +454,37 @@ print(resp.model, resp.choices[0].message.content)</pre>
     <div class="contact">
       <a class="contact-card reveal" href="https://t.me/XCMQRW" target="_blank" rel="noopener">
         <span class="arrow">↗</span>
-        <div class="tg"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.7 12.6 2.5 11.3c-.9-.3-.9-.9.2-1.3L20.4 3c.8-.3 1.5.2 1.5 1.3Z"/></svg></div>
+        <div class="tg"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.7 12.6 2.5 11.3c-.9-.3-.9-.9.2-1.3L20.4 3c.8-.3 1.5.2 1.5 1.3Z" /></svg></div>
         <h3>TG 官方频道</h3>
         <div class="handle">@XCMQRW</div>
         <p>产品动态、版本更新与使用技巧第一时间发布。</p>
       </a>
       <a class="contact-card reveal" href="https://t.me/XCMQRW_bot" target="_blank" rel="noopener">
         <span class="arrow">↗</span>
-        <div class="tg"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.7 12.6 2.5 11.3c-.9-.3-.9-.9.2-1.3L20.4 3c.8-.3 1.5.2 1.5 1.3Z"/></svg></div>
+        <div class="tg"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.7 12.6 2.5 11.3c-.9-.3-.9-.9.2-1.3L20.4 3c.8-.3 1.5.2 1.5 1.3Z" /></svg></div>
         <h3>TG 官方机器人</h3>
         <div class="handle">@XCMQRW_bot</div>
         <p>不必打开网页，在 Telegram 里直接和小畅对话。</p>
       </a>
       <a class="contact-card reveal" href="https://t.me/xclj666" target="_blank" rel="noopener">
         <span class="arrow">↗</span>
-        <div class="tg"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg></div>
+        <div class="tg"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z" /></svg></div>
         <h3>作者联系方式</h3>
         <div class="handle">@xclj666</div>
         <p>合作、定制、反馈 bug，直接私信作者。</p>
       </a>
     </div>
   </section>
-
   <section id="start">
     <div class="cta-band reveal">
       <h2>现在就开始，和小畅聊两句</h2>
-      <p>不用注册十个账号，不用比较各家定价。打开 <strong>https://xcai.pages.dev</strong> 就能用，一句话说出你的需求就够了。</p>
+      <p>不用注册十个账号，不用比较各家定价。打开 <strong>https://xiaochang.xyz</strong>（备用 https://xcai.pages.dev）就能用，一句话说出你的需求就够了。</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://xcai.pages.dev" target="_blank" rel="noopener">进入官网 xcai.pages.dev ↗</a>
+        <a class="btn btn-primary" href="https://xiaochang.xyz" target="_blank" rel="noopener">进入官网 xiaochang.xyz ↗</a>
         <a class="btn btn-tg" href="https://t.me/XCMQRW_bot" target="_blank" rel="noopener">打开 TG 机器人</a>
       </div>
     </div>
   </section>
-
   <footer id="about">
     <div class="foot">
       <div class="left">
@@ -524,7 +492,8 @@ print(resp.model, resp.choices[0].message.content)</pre>
         <span>小畅 AI · 让智能触手可及</span>
       </div>
       <div class="foot-links">
-        <a href="https://xcai.pages.dev" target="_blank" rel="noopener">官网</a>
+        <a href="https://xiaochang.xyz" target="_blank" rel="noopener">官网</a>
+        <a href="https://xcai.pages.dev" target="_blank" rel="noopener">备用入口</a>
         <a href="https://t.me/XCMQRW" target="_blank" rel="noopener">TG 频道</a>
         <a href="https://t.me/XCMQRW_bot" target="_blank" rel="noopener">TG 机器人</a>
         <a href="https://t.me/xclj666" target="_blank" rel="noopener">作者 @xclj666</a>
@@ -536,10 +505,8 @@ print(resp.model, resp.choices[0].message.content)</pre>
       <span>Built with care by <a href="https://t.me/xclj666" target="_blank" rel="noopener" style="color:#9fe6ff">@xclj666</a></span>
     </div>
   </footer>
-
 </main>
 </div>
-
 <script>
   // 滚动入场（不支持 IntersectionObserver 时直接显示，避免内容空白）
   (function(){
@@ -558,7 +525,6 @@ print(resp.model, resp.choices[0].message.content)</pre>
       io.observe(el);
     });
   })();
-
   // 卡片光晕跟随
   document.querySelectorAll('.card').forEach(function(card){
     card.addEventListener('pointermove', function(ev){
@@ -566,7 +532,6 @@ print(resp.model, resp.choices[0].message.content)</pre>
       card.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
     });
   });
-
   // 移动端菜单：点击切换 + 点击菜单项自动收起 + 点击外部关闭
   (function(){
     var btn = document.getElementById('menuBtn');
